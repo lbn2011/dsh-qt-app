@@ -1,0 +1,41 @@
+COMMAND: ['systemd-run', '--unit=t197-final-evidence', '--wait', '--pipe', '--collect', '-p', 'CPUQuota=50%', '-p', 'MemoryMax=384M', '-p', 'MemorySwapMax=0', '-p', 'TasksMax=64', '-p', 'RuntimeMaxSec=90', '-p', 'WorkingDirectory=/data/EAC-Desktop/.worktrees/dsh-qt-app/t132-repair', '/usr/bin/python3', '/tmp/t197-resource-runner.py', '--inside', '/bin/sh', '-ec', 'cp /tmp/t197-resource-runner.py reports/t197-first-window-logs/resource-runner.py; git diff --check; git diff -- src/host/launcher.ts; git rev-parse HEAD; readlink node_modules; sha256sum src/host/launcher.ts tests/host-first-window.test.ts tests/fixtures/qt-spawn-preload.mjs reports/t197-first-window-logs/resource-runner.py reports/t197-first-window-logs/baseline.log reports/t197-first-window-logs/red.log reports/t197-first-window-logs/green.log reports/t197-first-window-logs/host-tests-final.log reports/t197-first-window-logs/typecheck-final.log']
+Running as unit: t197-final-evidence.service
+cgroup=/sys/fs/cgroup/system.slice/t197-final-evidence.service
+cpu.max=50000 100000
+memory.max=402653184
+memory.swap.max=0
+pids.max=64
+RuntimeMaxUSec=1min 30s
+resource-limits-verified
+diff --git a/src/host/launcher.ts b/src/host/launcher.ts
+index 644ff4c..ca39d27 100644
+--- a/src/host/launcher.ts
++++ b/src/host/launcher.ts
+@@ -155,7 +155,8 @@ export function launchQtHost(options: LaunchQtHostOptions = {}): LaunchedQtHost
+     cwd: options.cwd,
+     env: { ...process.env, ...options.env },
+     stdio: ['pipe', 'pipe', 'pipe'],
+-    windowsHide: true,
++    // Qt is the GUI process: allow its first window to be shown on Windows.
++    windowsHide: false,
+   })
+   if (child.stdin === null || child.stdout === null) {
+     child.kill()
+1991826503f066ed26ab514bb6464ac24e090f0b
+/data/qt-phase3/app/wt/t121-inventory-fix/node_modules
+ddd83d306f9330f5cf67590fc32810e81908f6140bc870fc15cd44c5eb19dffb  src/host/launcher.ts
+81fcfa6b992d2959c867327014f7219a878e096eb0856f6f4174c4143a84a2c3  tests/host-first-window.test.ts
+9e7ca239684172ce7f4381aa7ae40d1d832cd0ec03522919d897afe679a3ff83  tests/fixtures/qt-spawn-preload.mjs
+cc1999d88a3a9950d1016c0db33978d304831de9e6efa50a958cab7a0d055117  reports/t197-first-window-logs/resource-runner.py
+4c9ec84fc1396268b0c4ceeeae3ea4a9f153c05e705b2076a0328f9daa7a28d3  reports/t197-first-window-logs/baseline.log
+eab60fe619041e32c44a0d9bb2a771bd9b2d2865aa11b4ea6a5afcd54327a5f7  reports/t197-first-window-logs/red.log
+b5a7081c571a5871c2f9c3d53a0725b64e181e81cc763f20e168979bd003721a  reports/t197-first-window-logs/green.log
+d9ec2e0e41e7871ceb88478b8935e926cd70e835a4ae0534e979226df305e9f3  reports/t197-first-window-logs/host-tests-final.log
+0a065ba448629c2073fcdff49e27b82ec2d5c23142400d546f82211245b33105  reports/t197-first-window-logs/typecheck-final.log
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+Service runtime: 103ms
+CPU time consumed: 38ms
+Memory peak: 7.2M (swap: 0B)
+
+[exit code: 0]

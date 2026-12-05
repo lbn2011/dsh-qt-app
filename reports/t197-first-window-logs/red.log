@@ -1,0 +1,57 @@
+COMMAND: ['systemd-run', '--unit=t197-red', '--wait', '--pipe', '--collect', '-p', 'CPUQuota=50%', '-p', 'MemoryMax=384M', '-p', 'MemorySwapMax=0', '-p', 'TasksMax=64', '-p', 'RuntimeMaxSec=90', '-p', 'WorkingDirectory=/data/EAC-Desktop/.worktrees/dsh-qt-app/t132-repair', '/usr/bin/python3', '/tmp/t197-resource-runner.py', '--inside', 'node', '--import', 'tsx', '--test', '--test-concurrency=1', '--test-timeout=20000', 'tests/host-first-window.test.ts']
+Running as unit: t197-red.service
+cgroup=/sys/fs/cgroup/system.slice/t197-red.service
+cpu.max=50000 100000
+memory.max=402653184
+memory.swap.max=0
+pids.max=64
+RuntimeMaxUSec=1min 30s
+resource-limits-verified
+✖ launchQtHost allows the Qt GUI first window while preserving piped stdio (297.521755ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 630.572296
+
+✖ failing tests:
+
+test at tests/host-first-window.test.ts:1:382
+✖ launchQtHost allows the Qt GUI first window while preserving piped stdio (297.521755ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    {
+      args: [
+        '--qt-launch-regression'
+      ],
+      cwd: '/data/EAC-Desktop/.worktrees/dsh-qt-app/t132-repair',
+  ...
+      ],
+  +   windowsHide: true
+  -   windowsHide: false
+    }
+  
+      at TestContext.<anonymous> (/data/EAC-Desktop/.worktrees/dsh-qt-app/t132-repair/tests/host-first-window.test.ts:42:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { file: '/usr/local/lib/nodejs/node-v26.13.1-linux-x64/bin/node', args: [ '--qt-launch-regression' ], cwd: '/data/EAC-Desktop/.worktrees/dsh-qt-app/t132-repair', stdio: [ 'pipe', 'pipe', 'pipe' ], windowsHide: true, sentinel: 'gui-first-window' },
+    expected: { file: '/usr/local/lib/nodejs/node-v26.13.1-linux-x64/bin/node', args: [ '--qt-launch-regression' ], cwd: '/data/EAC-Desktop/.worktrees/dsh-qt-app/t132-repair', stdio: [ 'pipe', 'pipe', 'pipe' ], windowsHide: false, sentinel: 'gui-first-window' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+Finished with result: exit-code
+Main processes terminated with: code=exited, status=1/FAILURE
+Service runtime: 767ms
+CPU time consumed: 373ms
+Memory peak: 93.8M (swap: 0B)
+
+[exit code: 1]

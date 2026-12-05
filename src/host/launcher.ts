@@ -155,7 +155,8 @@ export function launchQtHost(options: LaunchQtHostOptions = {}): LaunchedQtHost 
     cwd: options.cwd,
     env: { ...process.env, ...options.env },
     stdio: ['pipe', 'pipe', 'pipe'],
-    windowsHide: true,
+    // Qt is the GUI process: allow its first window to be shown on Windows.
+    windowsHide: false,
   })
   if (child.stdin === null || child.stdout === null) {
     child.kill()

@@ -1,0 +1,16 @@
+COMMAND: ['systemd-run', '--unit=t197-typecheck', '--wait', '--pipe', '--collect', '-p', 'CPUQuota=50%', '-p', 'MemoryMax=384M', '-p', 'MemorySwapMax=0', '-p', 'TasksMax=64', '-p', 'RuntimeMaxSec=90', '-p', 'WorkingDirectory=/data/EAC-Desktop/.worktrees/dsh-qt-app/t132-repair', '/usr/bin/python3', '/tmp/t197-resource-runner.py', '--inside', 'node', '--max-old-space-size=256', 'node_modules/typescript/bin/tsc', '-p', 'tsconfig.test.json']
+Running as unit: t197-typecheck.service
+cgroup=/sys/fs/cgroup/system.slice/t197-typecheck.service
+cpu.max=50000 100000
+memory.max=402653184
+memory.swap.max=0
+pids.max=64
+RuntimeMaxUSec=1min 30s
+resource-limits-verified
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+Service runtime: 9.063s
+CPU time consumed: 4.364s
+Memory peak: 238.7M (swap: 0B)
+
+[exit code: 0]

@@ -1,0 +1,36 @@
+COMMAND: ['systemd-run', '--unit=t197-host-tests-final', '--wait', '--pipe', '--collect', '-p', 'CPUQuota=50%', '-p', 'MemoryMax=384M', '-p', 'MemorySwapMax=0', '-p', 'TasksMax=64', '-p', 'RuntimeMaxSec=90', '-p', 'WorkingDirectory=/data/EAC-Desktop/.worktrees/dsh-qt-app/t132-repair', '/usr/bin/python3', '/tmp/t197-resource-runner.py', '--inside', 'node', '--import', 'tsx', '--test', '--test-concurrency=1', '--test-timeout=20000', 'tests/host-first-window.test.ts', 'tests/host-launcher.test.ts', 'tests/host-request-timeout.test.ts']
+Running as unit: t197-host-tests-final.service
+cgroup=/sys/fs/cgroup/system.slice/t197-host-tests-final.service
+cpu.max=50000 100000
+memory.max=402653184
+memory.swap.max=0
+pids.max=64
+RuntimeMaxUSec=1min 30s
+resource-limits-verified
+✔ launchQtHost allows the Qt GUI first window while preserving piped stdio (85.178008ms)
+✔ nothing is connected before the handshake; hello.ack completes it (6.274781ms)
+✔ a quiet Qt host fails the handshake with timeout (22.866098ms)
+✔ a timed-out request rejects; its late reply is dropped by id (22.161527ms)
+✔ the host answers the 11 legacy methods over v1 (35.857587ms)
+✔ duplicate and unknown request ids get exactly one coded reply (6.514341ms)
+✔ events are delivered once per epoch+seq; unknown kinds are ignored (1.028031ms)
+✔ EOF rejects in-flight requests and leaves the host disconnected (1.258647ms)
+✔ dispose detaches first, then rejects with cancelled (0.830472ms)
+✔ the launcher reports a missing binary as unavailable instead of throwing (0.751784ms)
+✔ a handler that throws becomes an error reply with its protocol code (5.753767ms)
+✔ a pending request keeps the event loop alive until its timeout settles it (316.348441ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1340.683788
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+Service runtime: 1.518s
+CPU time consumed: 701ms
+Memory peak: 78M (swap: 0B)
+
+[exit code: 0]

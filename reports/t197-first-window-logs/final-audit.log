@@ -1,0 +1,26 @@
+COMMAND: ['systemd-run', '--unit=t197-final-audit', '--wait', '--pipe', '--collect', '-p', 'CPUQuota=50%', '-p', 'MemoryMax=384M', '-p', 'MemorySwapMax=0', '-p', 'TasksMax=64', '-p', 'RuntimeMaxSec=90', '-p', 'WorkingDirectory=/data/EAC-Desktop/.worktrees/dsh-qt-app/t132-repair', '/usr/bin/python3', '/tmp/t197-resource-runner.py', '--inside', '/usr/bin/python3', '-c', 'import pathlib,re,subprocess,hashlib; p=pathlib.Path("reports/t197-first-window-launcher-results.md"); targets=re.findall(r"\\]\\(([^)]+)\\)",p.read_text()); missing=[t for t in targets if not (p.parent/t.split("#",1)[0]).resolve().is_file()]; print("report-link-count="+str(len(targets))); print("missing-links="+repr(missing)); assert not missing; subprocess.run(["git","diff","--check"],check=True); subprocess.run(["git","status","--short"],check=True); link=pathlib.Path("node_modules"); assert link.is_symlink() and str(link.readlink())=="/data/qt-phase3/app/wt/t121-inventory-fix/node_modules"; print("node_modules-symlink-preserved"); print("report-sha256="+hashlib.sha256(p.read_bytes()).hexdigest()); print("final-audit-passed")']
+Running as unit: t197-final-audit.service
+cgroup=/sys/fs/cgroup/system.slice/t197-final-audit.service
+cpu.max=50000 100000
+memory.max=402653184
+memory.swap.max=0
+pids.max=64
+RuntimeMaxUSec=1min 30s
+resource-limits-verified
+ M src/host/launcher.ts
+?? node_modules
+?? reports/
+?? tests/fixtures/qt-spawn-preload.mjs
+?? tests/host-first-window.test.ts
+report-link-count=20
+missing-links=[]
+node_modules-symlink-preserved
+report-sha256=c9daedf82b0d2bf8b142c8657ebea76db09e01e970698c29b239c64ba822c58d
+final-audit-passed
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+Service runtime: 234ms
+CPU time consumed: 71ms
+Memory peak: 13.3M (swap: 0B)
+
+[exit code: 0]
